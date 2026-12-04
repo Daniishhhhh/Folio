@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Platforms>AnyCPU;x64;ARM64</Platforms>
+    <RootNamespace>Folio.SecurityTests</RootNamespace>
+    <AssemblyName>Folio.SecurityTests</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Folio.Core\Folio.Core.csproj" />
+    <ProjectReference Include="..\..\src\Folio.Security\Folio.Security.csproj" />
+    <ProjectReference Include="..\..\src\Folio.Persistence\Folio.Persistence.csproj" />
+    <ProjectReference Include="..\..\src\Folio.Scanning\Folio.Scanning.csproj" />
+    <ProjectReference Include="..\..\src\Folio.MediaWorker\Folio.MediaWorker.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
+  </ItemGroup>
+  <Target Name="CopyMediaWorkerExecutable" AfterTargets="Build">
+    <PropertyGroup>
+      <_WorkerOutputDirPlatform>..\..\src\Folio.MediaWorker\bin\$(Platform)\$(Configuration)\$(TargetFramework)\</_WorkerOutputDirPlatform>
+      <_WorkerOutputDirAnyCpu>..\..\src\Folio.MediaWorker\bin\$(Configuration)\$(TargetFramework)\</_WorkerOutputDirAnyCpu>
+      <_ResolvedWorkerOutputDir Condition="Exists('$(_WorkerOutputDirPlatform)Folio.MediaWorker.exe')">$(_WorkerOutputDirPlatform)</_ResolvedWorkerOutputDir>
+      <_ResolvedWorkerOutputDir Condition="'$(_ResolvedWorkerOutputDir)' == '' and Exists('$(_WorkerOutputDirAnyCpu)Folio.MediaWorker.exe')">$(_WorkerOutputDirAnyCpu)</_ResolvedWorkerOutputDir>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(_ResolvedWorkerOutputDir)' != ''">
+      <_MediaWorkerCopyFiles Include="$(_ResolvedWorkerOutputDir)Folio.MediaWorker.exe" />
+      <_MediaWorkerCopyFiles Include="$(_ResolvedWorkerOutputDir)Folio.MediaWorker.dll" />
+      <_MediaWorkerCopyFiles Include="$(_ResolvedWorkerOutputDir)Folio.MediaWorker.deps.json" />
+      <_MediaWorkerCopyFiles Include="$(_ResolvedWorkerOutputDir)Folio.MediaWorker.runtimeconfig.json" />
+    </ItemGroup>
+    <Copy
+      SourceFiles="@(_MediaWorkerCopyFiles)"
+      DestinationFolder="$(OutDir)"
+      SkipUnchangedFiles="true"
+      Condition="'@(_MediaWorkerCopyFiles)' != ''" />
+  </Target>
+</Project>

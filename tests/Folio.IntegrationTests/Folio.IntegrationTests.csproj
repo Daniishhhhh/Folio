@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Platforms>AnyCPU;x64;ARM64</Platforms>
+    <RootNamespace>Folio.IntegrationTests</RootNamespace>
+    <AssemblyName>Folio.IntegrationTests</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Folio.Core\Folio.Core.csproj" />
+    <ProjectReference Include="..\..\src\Folio.Security\Folio.Security.csproj" />
+    <ProjectReference Include="..\..\src\Folio.Persistence\Folio.Persistence.csproj" />
+    <ProjectReference Include="..\..\src\Folio.Scanning\Folio.Scanning.csproj" />
+    <ProjectReference Include="..\..\src\Folio.MediaInspect\Folio.MediaInspect.csproj" />
+    <ProjectReference Include="..\..\src\Folio.MediaWorker\Folio.MediaWorker.csproj" />
+    <ProjectReference Include="..\..\src\Folio.Organisation\Folio.Organisation.csproj" />
+    <ProjectReference Include="..\..\src\Folio.Inference\Folio.Inference.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+</Project>

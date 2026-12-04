@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <!-- Stable permanent UpgradeCode GUID documented in Architecture.md. Never change across releases. -->
+  <Package Name="FOLIO"
+           Manufacturer="FOLIO Publisher [LEGAL ENTITY TODO BEFORE DISTRIBUTION]"
+           Version="1.0.0.0"
+           UpgradeCode="B8E4C7D2-9A51-4F3B-8C2E-7D6A1F9043E2"
+           Scope="perUser"
+           Compressed="yes">
+
+    <SummaryInformation Description="FOLIO — Privacy-First Desktop Media Organisation Installer"
+                        Manufacturer="FOLIO Publisher [LEGAL ENTITY TODO BEFORE DISTRIBUTION]" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed."
+                  AllowSameVersionUpgrades="yes" />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Optional desktop shortcut opt-in property (configurable via UI or msiexec INSTALLDESKTOPSHORTCUT=1) -->
+    <Property Id="INSTALLDESKTOPSHORTCUT" Value="0" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Create Desktop shortcut and review FOLIO" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="LocalProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="FOLIO">
+          <Component Id="InstallFolderCleanupComponent" Guid="*">
+            <!-- Only %LOCALAPPDATA%\Programs\FOLIO\ is cleaned on uninstall.
+                 User data directory %LOCALAPPDATA%\FOLIO\ (index.db, settings.json, models, logs) is STRICTLY preserved. -->
+            <RegistryValue Root="HKCU"
+                           Key="Software\FOLIO\Installer"
+                           Name="InstallDir"
+                           Type="string"
+                           Value="[INSTALLFOLDER]"
+                           KeyPath="yes" />
+            <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
+          </Component>
+
+          <Directory Id="MODELSDIR" Name="models">
+            <Component Id="EmptyModelsFolderComponent" Guid="*">
+              <RegistryValue Root="HKCU"
+                             Key="Software\FOLIO\Installer"
+                             Name="ModelsDir"
+                             Type="string"
+                             Value="1"
+                             KeyPath="yes" />
+              <CreateFolder />
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="FolioProgramMenuFolder" Name="FOLIO">
+        <Component Id="StartMenuShortcutComponent" Guid="*">
+          <RegistryValue Root="HKCU"
+                         Key="Software\FOLIO\Installer"
+                         Name="StartMenuShortcut"
+                         Type="integer"
+                         Value="1"
+                         KeyPath="yes" />
+          <Shortcut Id="FolioStartMenuShortcut"
+                    Name="FOLIO"
+                    Description="Privacy-first local media organisation"
+                    Target="[INSTALLFOLDER]Folio.App.exe"
+                    WorkingDirectory="INSTALLFOLDER" />
+          <RemoveFolder Id="RemoveFolioProgramMenuFolder" On="uninstall" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopShortcutComponent"
+                 Guid="*"
+                 Condition="INSTALLDESKTOPSHORTCUT = 1">
+        <RegistryValue Root="HKCU"
+                       Key="Software\FOLIO\Installer"
+                       Name="DesktopShortcut"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+        <Shortcut Id="FolioDesktopShortcut"
+                  Name="FOLIO"
+                  Description="Privacy-first local media organisation"
+                  Target="[INSTALLFOLDER]Folio.App.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+      </Component>
+    </StandardDirectory>
+
+    <ComponentGroup Id="HarvestedPublishFiles" Directory="INSTALLFOLDER">
+      <!-- Self-contained win-x64 publish output includes Folio.App.exe, Folio.MediaWorker.exe,
+           .NET 10 runtime binaries, WindowsAppSDK self-contained redistributable DLLs, and models/manifest.json -->
+      <Files Include="$(var.PublishDir)\**" />
+    </ComponentGroup>
+
+    <Feature Id="FolioApplicationFeature"
+             Title="FOLIO Application"
+             Level="1"
+             ConfigurableDirectory="INSTALLFOLDER">
+      <ComponentGroupRef Id="HarvestedPublishFiles" />
+      <ComponentRef Id="InstallFolderCleanupComponent" />
+      <ComponentRef Id="EmptyModelsFolderComponent" />
+      <ComponentRef Id="StartMenuShortcutComponent" />
+      <ComponentRef Id="DesktopShortcutComponent" />
+    </Feature>
+
+    <ui:WixUI Id="WixUI_Minimal" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(sys.CURRENTDIR)License.rtf" />
+  </Package>
+</Wix>

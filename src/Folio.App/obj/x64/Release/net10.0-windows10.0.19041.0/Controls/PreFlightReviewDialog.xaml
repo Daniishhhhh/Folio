@@ -1,0 +1,160 @@
+﻿<ContentDialog x:ConnectionId='1'
+  x:Class="Folio.App.Controls.PreFlightReviewDialog"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                     
+  Background="{StaticResource SURFACE}"
+  CornerRadius="8">
+
+  <ScrollViewer MaxHeight="560" VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="14" MaxWidth="560">
+      <!-- Operation Type Row -->
+      <Border x:ConnectionId='2'
+        Padding="10,8"
+                                                                              
+                                                                               
+        BorderThickness="1"
+        CornerRadius="4">
+        <TextBlock x:ConnectionId='23'
+          FontFamily="{StaticResource FolioUiFont}"
+          FontSize="13"
+          FontWeight="Medium"
+                                                                                
+          TextWrapping="Wrap"
+                                                                      />
+      </Border>
+
+      <!-- Two-Column Summary Grid -->
+      <Border
+        Padding="12"
+        Background="{StaticResource BG_CANVAS}"
+        BorderBrush="{StaticResource BORDER_STRUCTURAL}"
+        BorderThickness="1"
+        CornerRadius="4">
+        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="6" ColumnSpacing="16">
+          <TextBlock Grid.Row="0" Grid.Column="0" FontFamily="{StaticResource FolioUiFont}" FontSize="13" Foreground="{StaticResource TEXT_SECONDARY}" Text="Photos" />
+          <TextBlock x:ConnectionId='17' Grid.Row="0" Grid.Column="1" FontFamily="{StaticResource FolioMonoFont}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TEXT_PRIMARY}" HorizontalAlignment="Right"                                                         />
+
+          <TextBlock Grid.Row="1" Grid.Column="0" FontFamily="{StaticResource FolioUiFont}" FontSize="13" Foreground="{StaticResource TEXT_SECONDARY}" Text="Videos" />
+          <TextBlock x:ConnectionId='18' Grid.Row="1" Grid.Column="1" FontFamily="{StaticResource FolioMonoFont}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TEXT_PRIMARY}" HorizontalAlignment="Right"                                                         />
+
+          <TextBlock Grid.Row="2" Grid.Column="0" FontFamily="{StaticResource FolioUiFont}" FontSize="13" Foreground="{StaticResource TEXT_SECONDARY}" Text="Duplicates" />
+          <TextBlock x:ConnectionId='19' Grid.Row="2" Grid.Column="1" FontFamily="{StaticResource FolioMonoFont}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TEXT_PRIMARY}" HorizontalAlignment="Right"                                                             />
+
+          <TextBlock Grid.Row="3" Grid.Column="0" FontFamily="{StaticResource FolioUiFont}" FontSize="13" Foreground="{StaticResource TEXT_SECONDARY}" Text="Review Required" />
+          <TextBlock x:ConnectionId='20' Grid.Row="3" Grid.Column="1" FontFamily="{StaticResource FolioMonoFont}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TEXT_PRIMARY}" HorizontalAlignment="Right"                                                            />
+
+          <TextBlock Grid.Row="4" Grid.Column="0" FontFamily="{StaticResource FolioUiFont}" FontSize="13" Foreground="{StaticResource TEXT_SECONDARY}" Text="Total size" />
+          <TextBlock x:ConnectionId='21' Grid.Row="4" Grid.Column="1" FontFamily="{StaticResource FolioMonoFont}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TEXT_PRIMARY}" HorizontalAlignment="Right"                                                         />
+
+          <TextBlock Grid.Row="5" Grid.Column="0" VerticalAlignment="Top" FontFamily="{StaticResource FolioUiFont}" FontSize="13" Foreground="{StaticResource TEXT_SECONDARY}" Text="Destination" />
+          <TextBlock x:ConnectionId='22' Grid.Row="5" Grid.Column="1" MaxWidth="340" FontFamily="{StaticResource FolioMonoFont}" FontSize="11" Foreground="{StaticResource TEXT_PRIMARY}" TextWrapping="Wrap" HorizontalAlignment="Right"                                                               />
+        </Grid>
+      </Border>
+
+      <!-- Destination Structure Preview (Cascadia Mono 11px) -->
+      <StackPanel Spacing="6">
+        <TextBlock
+          CharacterSpacing="80"
+          FontFamily="{StaticResource FolioUiFont}"
+          FontSize="11"
+          FontWeight="SemiBold"
+          Foreground="{StaticResource TEXT_MUTED}"
+          Text="DESTINATION STRUCTURE" />
+        <Border
+          Padding="10"
+          Background="{StaticResource BG_CANVAS}"
+          BorderBrush="{StaticResource BORDER_STRUCTURAL}"
+          BorderThickness="1"
+          CornerRadius="4">
+          <TextBlock x:ConnectionId='16'
+            FontFamily="{StaticResource FolioMonoFont}"
+            FontSize="11"
+            Foreground="{StaticResource TEXT_PRIMARY}"
+            TextWrapping="Wrap"
+                                                                               />
+        </Border>
+      </StackPanel>
+
+      <!-- Hard Errors Section (if any) -->
+      <Border x:ConnectionId='3'
+        Padding="10"
+        Background="{StaticResource DESTRUCTIVE_BG}"
+        BorderBrush="{StaticResource DESTRUCTIVE_ACTION}"
+        BorderThickness="1"
+        CornerRadius="4"
+                                                              >
+        <ItemsControl x:ConnectionId='13'                                                              >
+          <ItemsControl.ItemTemplate>
+            <DataTemplate                      >
+              <TextBlock x:ConnectionId='15'
+                Margin="0,2"
+                FontFamily="{StaticResource FolioUiFont}"
+                FontSize="13"
+                Foreground="{StaticResource DESTRUCTIVE_ACTION}"
+                TextWrapping="Wrap"
+                                />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Border>
+
+      <!-- Pre-Flight Warnings Section -->
+      <Border x:ConnectionId='4'
+        Padding="10"
+        Background="{StaticResource DEMO_BANNER_BG}"
+        BorderBrush="#F59E0B"
+        BorderThickness="1"
+        CornerRadius="4"
+                                                                >
+        <ItemsControl x:ConnectionId='9'                                                                >
+          <ItemsControl.ItemTemplate>
+            <DataTemplate                      >
+              <StackPanel x:ConnectionId='11' Orientation="Horizontal" Spacing="6" Margin="0,2">
+                <TextBlock FontFamily="{StaticResource FolioUiFont}" FontSize="13" Foreground="{StaticResource DEMO_BANNER_FG}" Text="⚠" />
+                <TextBlock x:ConnectionId='12' FontFamily="{StaticResource FolioUiFont}" FontSize="13" Foreground="{StaticResource DEMO_BANNER_FG}" TextWrapping="Wrap"                 />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Border>
+
+      <!-- Unresolvable Conflicts Callout -->
+      <TextBlock x:ConnectionId='5'
+        FontFamily="{StaticResource FolioUiFont}"
+        FontSize="13"
+        Foreground="{StaticResource DESTRUCTIVE_ACTION}"
+        TextWrapping="Wrap"
+                                                                   
+                                                                  />
+
+      <!-- Mandatory Approval CheckBox -->
+      <CheckBox x:ConnectionId='6'
+        FontFamily="{StaticResource FolioUiFont}"
+        FontSize="13"
+        Foreground="{StaticResource TEXT_PRIMARY}"
+        Content="I have reviewed the destination and want to proceed."
+                                                                          
+        AutomationProperties.Name="Confirm Pre-Flight Organisation Review" />
+
+      <!-- Dialog Footer Actions -->
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="0,4,0,0">
+        <Button x:ConnectionId='7'
+          Grid.Column="1"
+          AutomationProperties.Name="Cancel Organisation"
+                                                    
+          Content="Cancel"
+          Style="{StaticResource OutlinedPrimaryFolioButtonStyle}" />
+
+        <Button x:ConnectionId='8'
+          Grid.Column="2"
+          AutomationProperties.Name="Organise Now"
+                                                                
+          Content="Organise Now"
+                                                                      
+          Style="{StaticResource PrimaryFolioButtonStyle}" />
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</ContentDialog>
+

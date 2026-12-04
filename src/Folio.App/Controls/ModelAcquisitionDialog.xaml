@@ -1,0 +1,117 @@
+<ContentDialog
+  x:Class="Folio.App.Controls.ModelAcquisitionDialog"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="Enable Photo Classification?"
+  Background="{StaticResource SURFACE}"
+  CornerRadius="8">
+
+  <StackPanel Spacing="14" MaxWidth="520">
+    <TextBlock
+      FontFamily="{StaticResource FolioUiFont}"
+      FontSize="13"
+      Foreground="{StaticResource TEXT_PRIMARY}"
+      TextWrapping="Wrap"
+      Text="FOLIO can automatically sort your photos into categories using a local AI model. This model runs entirely on your device — your photos are never uploaded anywhere." />
+
+    <TextBlock
+      FontFamily="{StaticResource FolioUiFont}"
+      FontSize="13"
+      Foreground="{StaticResource TEXT_PRIMARY}"
+      TextWrapping="Wrap"
+      Text="The model (~350 MB) will be downloaded from Hugging Face and stored in:&#x0a;%LOCALAPPDATA%\FOLIO\models\" />
+
+    <TextBlock
+      FontFamily="{StaticResource FolioUiFont}"
+      FontSize="13"
+      Foreground="{StaticResource TEXT_PRIMARY}"
+      TextWrapping="Wrap"
+      Text="Once downloaded, FOLIO works fully offline. The download happens once and is verified before use." />
+
+    <TextBlock
+      FontFamily="{StaticResource FolioUiFont}"
+      FontSize="13"
+      Foreground="{StaticResource TEXT_SECONDARY}"
+      TextWrapping="Wrap"
+      Text="If you decline, FOLIO will still scan and find duplicates — photos will appear in Review Required instead of categories." />
+
+    <TextBlock
+      FontFamily="{StaticResource FolioMonoFont}"
+      FontSize="11"
+      Foreground="{StaticResource TEXT_MUTED}"
+      IsTextSelectionEnabled="False"
+      Text="Source: huggingface.co/google/siglip-base-patch16-224" />
+
+    <!-- Progress Section -->
+    <StackPanel Spacing="6" Visibility="{x:Bind ViewModel.ShowProgressSection, Mode=OneWay}">
+      <ProgressBar
+        Height="6"
+        Foreground="{StaticResource PRIMARY_ACTION}"
+        Maximum="100"
+        Minimum="0"
+        Value="{x:Bind ViewModel.DownloadProgressPercent, Mode=OneWay}" />
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock
+          Grid.Column="0"
+          FontFamily="{StaticResource FolioMonoFont}"
+          FontSize="11"
+          Foreground="{StaticResource TEXT_MUTED}"
+          Text="{x:Bind ViewModel.ProgressMbDisplay, Mode=OneWay}" />
+        <TextBlock
+          Grid.Column="1"
+          FontFamily="{StaticResource FolioUiFont}"
+          FontSize="11"
+          FontWeight="SemiBold"
+          Foreground="{StaticResource PRIMARY_ACTION}"
+          Text="Verifying integrity…"
+          Visibility="{x:Bind ViewModel.IsVerifying, Mode=OneWay}" />
+      </Grid>
+    </StackPanel>
+
+    <!-- Error Section -->
+    <TextBlock
+      FontFamily="{StaticResource FolioUiFont}"
+      FontSize="13"
+      Foreground="{StaticResource DESTRUCTIVE_ACTION}"
+      TextWrapping="Wrap"
+      Text="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
+      Visibility="{x:Bind ViewModel.ShowErrorSection, Mode=OneWay}" />
+
+    <!-- Informed Consent Actions -->
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8" Margin="0,6,0,0">
+      <Button
+        Grid.Column="0"
+        AutomationProperties.Name="Never Ask Again"
+        Command="{x:Bind ViewModel.DeclinePermanentlyCommand}"
+        Content="Never Ask Again"
+        IsEnabled="{x:Bind ViewModel.CanDecide, Mode=OneWay}"
+        Style="{StaticResource GhostFolioButtonStyle}" />
+
+      <Button
+        Grid.Column="2"
+        AutomationProperties.Name="Not Now"
+        Command="{x:Bind ViewModel.DeclineThisSessionCommand}"
+        Content="Not Now"
+        IsEnabled="{x:Bind ViewModel.CanDecide, Mode=OneWay}"
+        Style="{StaticResource OutlinedPrimaryFolioButtonStyle}" />
+
+      <Button
+        Grid.Column="3"
+        AutomationProperties.Name="Download and Enable"
+        Command="{x:Bind ViewModel.AcceptAndDownloadCommand}"
+        Content="Download &amp; Enable"
+        IsEnabled="{x:Bind ViewModel.CanDecide, Mode=OneWay}"
+        Style="{StaticResource PrimaryFolioButtonStyle}"
+        Visibility="{x:Bind ViewModel.ShowDownloadButton, Mode=OneWay}" />
+
+      <Button
+        Grid.Column="3"
+        AutomationProperties.Name="Retry Download"
+        Command="{x:Bind ViewModel.AcceptAndDownloadCommand}"
+        Content="Retry"
+        IsEnabled="{x:Bind ViewModel.CanDecide, Mode=OneWay}"
+        Style="{StaticResource PrimaryFolioButtonStyle}"
+        Visibility="{x:Bind ViewModel.ShowRetryButton, Mode=OneWay}" />
+    </Grid>
+  </StackPanel>
+</ContentDialog>

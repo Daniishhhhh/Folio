@@ -1,0 +1,68 @@
+<UserControl
+  x:Class="Folio.App.Controls.StatusBarControl"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Border
+    Height="28"
+    Padding="16,0"
+    Background="{StaticResource BG_CANVAS}"
+    BorderBrush="{StaticResource BORDER_STRUCTURAL}"
+    BorderThickness="0,1,0,0">
+    <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+      <StackPanel
+        Grid.Column="0"
+        Orientation="Horizontal"
+        Spacing="8"
+        VerticalAlignment="Center">
+        <Border
+          Padding="6,1"
+          VerticalAlignment="Center"
+          Background="{StaticResource DEMO_BANNER_BG}"
+          BorderBrush="{StaticResource DEMO_BANNER_FG}"
+          BorderThickness="1"
+          CornerRadius="3"
+          Visibility="{x:Bind ViewModel.IsDemoMode, Mode=OneWay}">
+          <TextBlock
+            FontFamily="{StaticResource FolioUiFont}"
+            FontSize="11"
+            FontWeight="SemiBold"
+            Foreground="{StaticResource DEMO_BANNER_FG}"
+            Text="DEMO MODE" />
+        </Border>
+
+        <Border
+          Padding="6,1"
+          VerticalAlignment="Center"
+          Background="#EFF6FF"
+          BorderBrush="{StaticResource PRIMARY_ACTION}"
+          BorderThickness="1"
+          CornerRadius="3"
+          Visibility="{x:Bind ViewModel.IsClassificationRunning, Mode=OneWay}">
+          <TextBlock
+            FontFamily="{StaticResource FolioUiFont}"
+            FontSize="11"
+            FontWeight="SemiBold"
+            Foreground="{StaticResource PRIMARY_ACTION}"
+            Text="CLASSIFYING PHOTOS…" />
+        </Border>
+
+        <TextBlock
+          VerticalAlignment="Center"
+          FontFamily="{StaticResource FolioUiFont}"
+          FontSize="11"
+          Foreground="{StaticResource TEXT_MUTED}"
+          Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
+          AutomationProperties.LiveSetting="Polite" />
+      </StackPanel>
+
+      <TextBlock
+        Grid.Column="1"
+        VerticalAlignment="Center"
+        FontFamily="{StaticResource FolioUiFont}"
+        FontSize="11"
+        Foreground="{StaticResource TEXT_MUTED}"
+        Text="{x:Bind ViewModel.FileSummaryText, Mode=OneWay}" />
+    </Grid>
+  </Border>
+</UserControl>

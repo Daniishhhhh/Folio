@@ -1,0 +1,17 @@
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\bin\Release\net10.0-windows10.0.19041.0\Folio.Persistence.deps.json
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\bin\Release\net10.0-windows10.0.19041.0\Folio.Persistence.dll
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\bin\Release\net10.0-windows10.0.19041.0\Folio.Persistence.pdb
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\bin\Release\net10.0-windows10.0.19041.0\Folio.Core.dll
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\bin\Release\net10.0-windows10.0.19041.0\Folio.Security.dll
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\bin\Release\net10.0-windows10.0.19041.0\Folio.Core.pdb
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\bin\Release\net10.0-windows10.0.19041.0\Folio.Security.pdb
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\obj\Release\net10.0-windows10.0.19041.0\Folio.Persistence.csproj.AssemblyReference.cache
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\obj\Release\net10.0-windows10.0.19041.0\Folio.Persistence.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\obj\Release\net10.0-windows10.0.19041.0\Folio.Persistence.AssemblyInfoInputs.cache
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\obj\Release\net10.0-windows10.0.19041.0\Folio.Persistence.AssemblyInfo.cs
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\obj\Release\net10.0-windows10.0.19041.0\Folio.Persistence.csproj.CoreCompileInputs.cache
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\obj\Release\net10.0-windows10.0.19041.0\Folio.Pe.F591662E.Up2Date
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\obj\Release\net10.0-windows10.0.19041.0\Folio.Persistence.dll
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\obj\Release\net10.0-windows10.0.19041.0\refint\Folio.Persistence.dll
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\obj\Release\net10.0-windows10.0.19041.0\Folio.Persistence.pdb
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Persistence\obj\Release\net10.0-windows10.0.19041.0\ref\Folio.Persistence.dll

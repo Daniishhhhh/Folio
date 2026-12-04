@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Platforms>AnyCPU;x64;ARM64</Platforms>
+    <RootNamespace>Folio.MediaInspect</RootNamespace>
+    <AssemblyName>Folio.MediaInspect</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Folio.Core\Folio.Core.csproj" />
+    <ProjectReference Include="..\Folio.Security\Folio.Security.csproj" />
+    <ProjectReference Include="..\Folio.Persistence\Folio.Persistence.csproj" />
+    <ProjectReference Include="..\Folio.Scanning\Folio.Scanning.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MetadataExtractor" />
+    <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

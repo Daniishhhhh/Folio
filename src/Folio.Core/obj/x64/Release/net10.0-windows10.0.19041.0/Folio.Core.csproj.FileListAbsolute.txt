@@ -1,0 +1,11 @@
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Core\bin\x64\Release\net10.0-windows10.0.19041.0\Folio.Core.deps.json
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Core\bin\x64\Release\net10.0-windows10.0.19041.0\Folio.Core.dll
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Core\bin\x64\Release\net10.0-windows10.0.19041.0\Folio.Core.pdb
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Core\obj\x64\Release\net10.0-windows10.0.19041.0\Folio.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Core\obj\x64\Release\net10.0-windows10.0.19041.0\Folio.Core.AssemblyInfoInputs.cache
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Core\obj\x64\Release\net10.0-windows10.0.19041.0\Folio.Core.AssemblyInfo.cs
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Core\obj\x64\Release\net10.0-windows10.0.19041.0\Folio.Core.csproj.CoreCompileInputs.cache
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Core\obj\x64\Release\net10.0-windows10.0.19041.0\Folio.Core.dll
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Core\obj\x64\Release\net10.0-windows10.0.19041.0\refint\Folio.Core.dll
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Core\obj\x64\Release\net10.0-windows10.0.19041.0\Folio.Core.pdb
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Core\obj\x64\Release\net10.0-windows10.0.19041.0\ref\Folio.Core.dll

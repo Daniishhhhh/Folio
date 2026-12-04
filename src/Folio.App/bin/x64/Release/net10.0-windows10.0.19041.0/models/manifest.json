@@ -1,0 +1,36 @@
+{
+  "_acquisitionNote": "See docs/MODEL_ACQUISITION.md",
+  "schemaVersion": 1,
+  "models": [
+    {
+      "name": "siglip-vision-encoder",
+      "file": "siglip-vision-encoder.onnx",
+      "sha256": "REPLACE_WITH_ACTUAL_SHA256_AFTER_EXPORT",
+      "downloadUrl": "https://huggingface.co/google/siglip-base-patch16-224/resolve/main/onnx/model.onnx",
+      "expectedBytes": 367001600,
+      "licenseId": "Apache-2.0",
+      "embeddingDim": 768,
+      "inputShape": [1, 3, 224, 224],
+      "inputName": "pixel_values",
+      "outputName": "image_embeds"
+    },
+    {
+      "name": "category-prototypes",
+      "file": "category-prototypes.bin",
+      "sha256": "REPLACE_WITH_ACTUAL_SHA256_AFTER_EXPORT",
+      "downloadUrl": "https://huggingface.co/google/siglip-base-patch16-224/resolve/main/category-prototypes.bin",
+      "expectedBytes": 18432,
+      "categoryOrder": [
+        "Screenshots",
+        "NightAndMood",
+        "GoldenHour",
+        "SkyAndSea",
+        "PortraitShots",
+        "EverydayPhotos"
+      ],
+      "vectorDim": 768
+    }
+  ],
+  "confidenceThreshold": 0.20,
+  "modelVersion": "siglip-v1"
+}

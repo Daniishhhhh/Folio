@@ -1,0 +1,28 @@
+# Project planning docs
+PRD.md
+masterplan.md
+architecture.md
+design.md
+rules.md
+task.md
+
+# Environment files
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

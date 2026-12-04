@@ -1,0 +1,289 @@
+<ResourceDictionary
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Design.md Colour Tokens (Light Theme Default) -->
+  <Color x:Key="FolioBgCanvasColor">#F7F5F0</Color>
+  <Color x:Key="FolioSurfaceColor">#FFFFFF</Color>
+  <Color x:Key="FolioBorderStructuralColor">#E2DDD5</Color>
+  <Color x:Key="FolioBorderInteractiveColor">#8C857B</Color>
+  <Color x:Key="FolioPrimaryActionColor">#1D4ED8</Color>
+  <Color x:Key="FolioPrimaryHoverColor">#1E40AF</Color>
+  <Color x:Key="FolioPrimaryPressedColor">#1E3A8A</Color>
+  <Color x:Key="FolioDestructiveActionColor">#B91C1C</Color>
+  <Color x:Key="FolioDestructiveBgColor">#FEF2F2</Color>
+  <Color x:Key="FolioTextPrimaryColor">#18181B</Color>
+  <Color x:Key="FolioTextSecondaryColor">#52525B</Color>
+  <Color x:Key="FolioTextMutedColor">#66615B</Color>
+  <Color x:Key="FolioDemoBannerBgColor">#FEF3C7</Color>
+  <Color x:Key="FolioDemoBannerFgColor">#92400E</Color>
+
+  <SolidColorBrush x:Key="BG_CANVAS" Color="{StaticResource FolioBgCanvasColor}" />
+  <SolidColorBrush x:Key="SURFACE" Color="{StaticResource FolioSurfaceColor}" />
+  <SolidColorBrush x:Key="BORDER_STRUCTURAL" Color="{StaticResource FolioBorderStructuralColor}" />
+  <SolidColorBrush x:Key="BORDER_INTERACTIVE" Color="{StaticResource FolioBorderInteractiveColor}" />
+  <SolidColorBrush x:Key="PRIMARY_ACTION" Color="{StaticResource FolioPrimaryActionColor}" />
+  <SolidColorBrush x:Key="PRIMARY_HOVER" Color="{StaticResource FolioPrimaryHoverColor}" />
+  <SolidColorBrush x:Key="PRIMARY_PRESSED" Color="{StaticResource FolioPrimaryPressedColor}" />
+  <SolidColorBrush x:Key="DESTRUCTIVE_ACTION" Color="{StaticResource FolioDestructiveActionColor}" />
+  <SolidColorBrush x:Key="DESTRUCTIVE_BG" Color="{StaticResource FolioDestructiveBgColor}" />
+  <SolidColorBrush x:Key="TEXT_PRIMARY" Color="{StaticResource FolioTextPrimaryColor}" />
+  <SolidColorBrush x:Key="TEXT_SECONDARY" Color="{StaticResource FolioTextSecondaryColor}" />
+  <SolidColorBrush x:Key="TEXT_MUTED" Color="{StaticResource FolioTextMutedColor}" />
+  <SolidColorBrush x:Key="DEMO_BANNER_BG" Color="{StaticResource FolioDemoBannerBgColor}" />
+  <SolidColorBrush x:Key="DEMO_BANNER_FG" Color="{StaticResource FolioDemoBannerFgColor}" />
+  <SolidColorBrush x:Key="DISABLED_FILL" Color="#E2DDD5" />
+  <SolidColorBrush x:Key="WHITE_BRUSH" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="TRANSPARENT_BRUSH" Color="Transparent" />
+
+  <!-- Typography Font Families -->
+  <FontFamily x:Key="FolioUiFont">Segoe UI Variable Text, Segoe UI, Segoe UI Emoji</FontFamily>
+  <FontFamily x:Key="FolioDisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
+  <FontFamily x:Key="FolioMonoFont">Cascadia Mono, Consolas</FontFamily>
+
+  <!-- Primary Filled Button (#1D4ED8) -->
+  <Style x:Key="PrimaryFolioButtonStyle" TargetType="Button">
+    <Setter Property="Height" Value="36" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="FontFamily" Value="{StaticResource FolioUiFont}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Background" Value="{StaticResource PRIMARY_ACTION}" />
+    <Setter Property="Foreground" Value="{StaticResource WHITE_BRUSH}" />
+    <Setter Property="BorderBrush" Value="{StaticResource PRIMARY_PRESSED}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource PRIMARY_ACTION}" />
+    <Setter Property="FocusVisualSecondaryBrush" Value="{StaticResource WHITE_BRUSH}" />
+    <Setter Property="FocusVisualPrimaryThickness" Value="2" />
+    <Setter Property="FocusVisualSecondaryThickness" Value="2" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border
+            x:Name="RootBorder"
+            Background="{TemplateBinding Background}"
+            BorderBrush="{TemplateBinding BorderBrush}"
+            BorderThickness="{TemplateBinding BorderThickness}"
+            CornerRadius="{TemplateBinding CornerRadius}"
+            Padding="{TemplateBinding Padding}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="#1E40AF" />
+                    <Setter Target="RootBorder.BorderBrush" Value="#1E3A8A" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="#1E3A8A" />
+                    <Setter Target="RootBorder.BorderBrush" Value="#1E3A8A" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="#E2DDD5" />
+                    <Setter Target="RootBorder.BorderBrush" Value="#8C857B" />
+                    <Setter Target="ContentPresenter.Foreground" Value="#66615B" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter
+              x:Name="ContentPresenter"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Content="{TemplateBinding Content}"
+              ContentTemplate="{TemplateBinding ContentTemplate}"
+              Foreground="{TemplateBinding Foreground}" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Outlined Primary Button -->
+  <Style x:Key="OutlinedPrimaryFolioButtonStyle" TargetType="Button">
+    <Setter Property="Height" Value="36" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="FontFamily" Value="{StaticResource FolioUiFont}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Background" Value="{StaticResource WHITE_BRUSH}" />
+    <Setter Property="Foreground" Value="{StaticResource PRIMARY_ACTION}" />
+    <Setter Property="BorderBrush" Value="{StaticResource PRIMARY_ACTION}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource PRIMARY_ACTION}" />
+    <Setter Property="FocusVisualSecondaryBrush" Value="{StaticResource WHITE_BRUSH}" />
+    <Setter Property="FocusVisualPrimaryThickness" Value="2" />
+    <Setter Property="FocusVisualSecondaryThickness" Value="2" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border
+            x:Name="RootBorder"
+            Background="{TemplateBinding Background}"
+            BorderBrush="{TemplateBinding BorderBrush}"
+            BorderThickness="{TemplateBinding BorderThickness}"
+            CornerRadius="{TemplateBinding CornerRadius}"
+            Padding="{TemplateBinding Padding}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="#EFF6FF" />
+                    <Setter Target="RootBorder.BorderBrush" Value="#1E40AF" />
+                    <Setter Target="ContentPresenter.Foreground" Value="#1E40AF" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="#DBEAFE" />
+                    <Setter Target="RootBorder.BorderBrush" Value="#1E3A8A" />
+                    <Setter Target="ContentPresenter.Foreground" Value="#1E3A8A" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="#F7F5F0" />
+                    <Setter Target="RootBorder.BorderBrush" Value="#E2DDD5" />
+                    <Setter Target="ContentPresenter.Foreground" Value="#66615B" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter
+              x:Name="ContentPresenter"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Content="{TemplateBinding Content}"
+              ContentTemplate="{TemplateBinding ContentTemplate}"
+              Foreground="{TemplateBinding Foreground}" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Ghost / Text Button -->
+  <Style x:Key="GhostFolioButtonStyle" TargetType="Button">
+    <Setter Property="Height" Value="36" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="FontFamily" Value="{StaticResource FolioUiFont}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Background" Value="{StaticResource TRANSPARENT_BRUSH}" />
+    <Setter Property="Foreground" Value="{StaticResource TEXT_SECONDARY}" />
+    <Setter Property="BorderBrush" Value="{StaticResource TRANSPARENT_BRUSH}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource PRIMARY_ACTION}" />
+    <Setter Property="FocusVisualSecondaryBrush" Value="{StaticResource WHITE_BRUSH}" />
+    <Setter Property="FocusVisualPrimaryThickness" Value="2" />
+    <Setter Property="FocusVisualSecondaryThickness" Value="2" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border
+            x:Name="RootBorder"
+            Background="{TemplateBinding Background}"
+            BorderBrush="{TemplateBinding BorderBrush}"
+            BorderThickness="{TemplateBinding BorderThickness}"
+            CornerRadius="{TemplateBinding CornerRadius}"
+            Padding="{TemplateBinding Padding}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="#F7F5F0" />
+                    <Setter Target="RootBorder.BorderBrush" Value="#8C857B" />
+                    <Setter Target="ContentPresenter.Foreground" Value="#18181B" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="#E2DDD5" />
+                    <Setter Target="RootBorder.BorderBrush" Value="#8C857B" />
+                    <Setter Target="ContentPresenter.Foreground" Value="#18181B" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="Transparent" />
+                    <Setter Target="RootBorder.BorderBrush" Value="Transparent" />
+                    <Setter Target="ContentPresenter.Foreground" Value="#66615B" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter
+              x:Name="ContentPresenter"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Content="{TemplateBinding Content}"
+              ContentTemplate="{TemplateBinding ContentTemplate}"
+              Foreground="{TemplateBinding Foreground}" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Destructive Outline Button (Cancel Scan) -->
+  <Style x:Key="DestructiveOutlineFolioButtonStyle" TargetType="Button">
+    <Setter Property="Height" Value="32" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="FontFamily" Value="{StaticResource FolioUiFont}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Background" Value="{StaticResource WHITE_BRUSH}" />
+    <Setter Property="Foreground" Value="{StaticResource DESTRUCTIVE_ACTION}" />
+    <Setter Property="BorderBrush" Value="{StaticResource DESTRUCTIVE_ACTION}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border
+            x:Name="RootBorder"
+            Background="{TemplateBinding Background}"
+            BorderBrush="{TemplateBinding BorderBrush}"
+            BorderThickness="{TemplateBinding BorderThickness}"
+            CornerRadius="{TemplateBinding CornerRadius}"
+            Padding="{TemplateBinding Padding}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="#FEF2F2" />
+                    <Setter Target="RootBorder.BorderBrush" Value="#991B1B" />
+                    <Setter Target="ContentPresenter.Foreground" Value="#991B1B" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootBorder.Background" Value="#FEE2E2" />
+                    <Setter Target="RootBorder.BorderBrush" Value="#991B1B" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter
+              x:Name="ContentPresenter"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Content="{TemplateBinding Content}"
+              ContentTemplate="{TemplateBinding ContentTemplate}"
+              Foreground="{TemplateBinding Foreground}" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

@@ -1,0 +1,127 @@
+<UserControl
+  x:Class="Folio.App.Controls.ThumbnailCardControl"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:media="using:Microsoft.UI.Xaml.Media"
+  Width="176"
+  Height="212"
+  IsTabStop="True"
+  UseSystemFocusVisuals="True"
+  FocusVisualPrimaryBrush="{StaticResource PRIMARY_ACTION}"
+  FocusVisualSecondaryBrush="{StaticResource WHITE_BRUSH}"
+  FocusVisualPrimaryThickness="2"
+  FocusVisualSecondaryThickness="2"
+  AutomationProperties.Name="{x:Bind ViewModel.AccessibilityLabel, Mode=OneWay}"
+  KeyDown="OnCardKeyDown"
+  PointerPressed="OnCardPointerPressed">
+
+  <Grid Padding="2">
+    <Border
+      x:Name="PolaroidFrame"
+      Padding="8,8,8,6"
+      Background="{StaticResource SURFACE}"
+      BorderBrush="{StaticResource BORDER_STRUCTURAL}"
+      BorderThickness="1"
+      CornerRadius="4"
+      RenderTransformOrigin="0.5,0.5">
+      <Border.RenderTransform>
+        <media:RotateTransform Angle="{x:Bind ViewModel.TiltDegrees, Mode=OneWay}" />
+      </Border.RenderTransform>
+
+      <Grid RowDefinitions="158,*">
+        <!-- 160px Image Viewport with Rounded Clipping and Loading/Error States -->
+        <Border
+          Grid.Row="0"
+          HorizontalAlignment="Stretch"
+          VerticalAlignment="Stretch"
+          Background="#F0ECE4"
+          CornerRadius="2">
+          <Grid>
+            <!-- Loading State -->
+            <ProgressRing
+              Width="24"
+              Height="24"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Foreground="{StaticResource PRIMARY_ACTION}"
+              IsActive="{x:Bind ViewModel.ShowLoading, Mode=OneWay}"
+              Visibility="{x:Bind ViewModel.ShowLoading, Mode=OneWay}" />
+
+            <!-- Unavailable / Failed State -->
+            <StackPanel
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Spacing="4"
+              Visibility="{x:Bind ViewModel.ShowFailed, Mode=OneWay}">
+              <TextBlock
+                HorizontalAlignment="Center"
+                FontFamily="{StaticResource FolioUiFont}"
+                FontSize="16"
+                FontWeight="SemiBold"
+                Foreground="{StaticResource TEXT_MUTED}"
+                Text="✕" />
+              <TextBlock
+                HorizontalAlignment="Center"
+                FontFamily="{StaticResource FolioUiFont}"
+                FontSize="11"
+                Foreground="{StaticResource TEXT_MUTED}"
+                Text="Preview unavailable" />
+            </StackPanel>
+
+            <!-- Decoded Sanitized JPEG Thumbnail -->
+            <Image
+              HorizontalAlignment="Stretch"
+              VerticalAlignment="Stretch"
+              Stretch="UniformToFill"
+              Source="{x:Bind ViewModel.ThumbnailImage, Mode=OneWay}"
+              Visibility="{x:Bind ViewModel.ShowImage, Mode=OneWay}" />
+          </Grid>
+        </Border>
+
+        <!-- Polaroid Bottom Chin: 12px Filename + 11px Size (>= 11px minimum) -->
+        <StackPanel
+          Grid.Row="1"
+          Margin="0,6,0,0"
+          VerticalAlignment="Center"
+          Spacing="1">
+          <TextBlock
+            FontFamily="{StaticResource FolioUiFont}"
+            FontSize="12"
+            FontWeight="Medium"
+            Foreground="{StaticResource TEXT_PRIMARY}"
+            MaxLines="1"
+            TextTrimming="CharacterEllipsis"
+            Text="{x:Bind ViewModel.FileName, Mode=OneWay}" />
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+            <TextBlock
+              Grid.Column="0"
+              FontFamily="{StaticResource FolioMonoFont}"
+              FontSize="11"
+              Foreground="{StaticResource TEXT_MUTED}"
+              MaxLines="1"
+              Text="{x:Bind ViewModel.FormattedFileSize, Mode=OneWay}" />
+            <TextBlock
+              Grid.Column="1"
+              HorizontalAlignment="Right"
+              FontFamily="{StaticResource FolioUiFont}"
+              FontSize="11"
+              FontWeight="Medium"
+              Foreground="{StaticResource PRIMARY_ACTION}"
+              MaxLines="1"
+              TextTrimming="CharacterEllipsis"
+              Text="{x:Bind ViewModel.ConfidenceChipText, Mode=OneWay}"
+              Visibility="{x:Bind ViewModel.HasClassification, Mode=OneWay}" />
+          </Grid>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Crisp Primary Selection Ring when Selected -->
+    <Border
+      CornerRadius="4"
+      BorderBrush="{StaticResource PRIMARY_ACTION}"
+      BorderThickness="2"
+      IsHitTestVisible="False"
+      Visibility="{x:Bind ViewModel.IsSelected, Mode=OneWay}" />
+  </Grid>
+</UserControl>

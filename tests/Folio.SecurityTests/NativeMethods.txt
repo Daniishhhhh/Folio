@@ -1,0 +1,10 @@
+OpenProcess
+OpenProcessToken
+GetTokenInformation
+TOKEN_INFORMATION_CLASS
+TOKEN_MANDATORY_LABEL
+GetSidSubAuthorityCount
+GetSidSubAuthority
+TOKEN_ACCESS_MASK
+PROCESS_ACCESS_RIGHTS
+CloseHandle

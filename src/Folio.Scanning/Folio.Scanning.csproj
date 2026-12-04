@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Platforms>AnyCPU;x64;ARM64</Platforms>
+    <RootNamespace>Folio.Scanning</RootNamespace>
+    <AssemblyName>Folio.Scanning</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Folio.Core\Folio.Core.csproj" />
+    <ProjectReference Include="..\Folio.Security\Folio.Security.csproj" />
+    <ProjectReference Include="..\Folio.Persistence\Folio.Persistence.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+</Project>

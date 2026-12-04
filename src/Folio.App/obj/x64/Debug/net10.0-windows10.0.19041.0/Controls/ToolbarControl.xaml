@@ -1,0 +1,104 @@
+﻿<UserControl x:ConnectionId='1'
+  x:Class="Folio.App.Controls.ToolbarControl"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Border
+    Height="52"
+    Padding="16,0"
+    Background="{StaticResource SURFACE}"
+    BorderBrush="{StaticResource BORDER_STRUCTURAL}"
+    BorderThickness="0,0,0,1">
+    <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+      <!-- Left cluster: FOLIO wordmark + current folder display + persistent Demo banner pill -->
+      <StackPanel
+        Grid.Column="0"
+        Orientation="Horizontal"
+        Spacing="12"
+        VerticalAlignment="Center">
+        <TextBlock
+          VerticalAlignment="Center"
+          CharacterSpacing="50"
+          FontFamily="{StaticResource FolioUiFont}"
+          FontSize="14"
+          FontWeight="SemiBold"
+          Foreground="{StaticResource TEXT_PRIMARY}"
+          Text="FOLIO" />
+
+        <TextBlock x:ConnectionId='7'
+          VerticalAlignment="Center"
+          FontFamily="{StaticResource FolioUiFont}"
+          FontSize="13"
+          FontStyle="Italic"
+          Foreground="{StaticResource TEXT_MUTED}"
+          MaxWidth="340"
+          TextTrimming="CharacterEllipsis"
+                                                                       />
+
+        <Border x:ConnectionId='8'
+          Padding="8,3"
+          VerticalAlignment="Center"
+          Background="{StaticResource DEMO_BANNER_BG}"
+          BorderBrush="{StaticResource DEMO_BANNER_FG}"
+          BorderThickness="1"
+          CornerRadius="4"
+                                                                 
+          AutomationProperties.Name="Demo Mode Active Banner"
+          AutomationProperties.LiveSetting="Polite">
+          <TextBlock
+            FontFamily="{StaticResource FolioUiFont}"
+            FontSize="11"
+            FontWeight="SemiBold"
+            Foreground="{StaticResource DEMO_BANNER_FG}"
+            Text="DEMO MODE" />
+        </Border>
+      </StackPanel>
+
+      <!-- Right cluster: 5 buttons in exact tab/visual order -->
+      <StackPanel
+        Grid.Column="1"
+        Orientation="Horizontal"
+        Spacing="8"
+        VerticalAlignment="Center">
+        <Button x:ConnectionId='2'
+          AutomationProperties.Name="Choose Folders"
+                                                           
+          Content="Choose Folders"
+          Style="{StaticResource PrimaryFolioButtonStyle}"
+          TabIndex="1" />
+
+        <Button x:ConnectionId='3'
+          AutomationProperties.Name="Demo"
+                                                  
+          Content="Demo"
+          Style="{StaticResource GhostFolioButtonStyle}"
+          TabIndex="2" />
+
+        <Button x:ConnectionId='4'
+          AutomationProperties.Name="Replay"
+                                                    
+          Content="Replay"
+                                                                     
+          Style="{StaticResource GhostFolioButtonStyle}"
+          TabIndex="3" />
+
+        <Button x:ConnectionId='5'
+                                                                                    
+                                                          
+                                                                  
+                                                                     
+          Style="{StaticResource OutlinedPrimaryFolioButtonStyle}"
+          TabIndex="4" />
+
+        <Button x:ConnectionId='6'
+          AutomationProperties.Name="Organise"
+                                                      
+          Content="Organise"
+                                                                       
+          Style="{StaticResource PrimaryFolioButtonStyle}"
+          TabIndex="5" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>
+

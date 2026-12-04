@@ -1,0 +1,62 @@
+﻿<ContentDialog x:ConnectionId='1'
+  x:Class="Folio.App.Controls.AboutDialog"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="About FOLIO"
+  Background="{StaticResource SURFACE}"
+  CornerRadius="8">
+
+  <StackPanel Spacing="12" MaxWidth="460">
+    <TextBlock x:ConnectionId='2'
+      FontFamily="{StaticResource FolioDisplayFont}"
+      FontSize="16"
+      FontWeight="SemiBold"
+      Foreground="{StaticResource TEXT_PRIMARY}"
+                                                   />
+
+    <TextBlock
+      FontFamily="{StaticResource FolioUiFont}"
+      FontSize="13"
+      FontWeight="Medium"
+      Foreground="{StaticResource TEXT_PRIMARY}"
+      Text="Privacy-first intelligent media organisation." />
+
+    <TextBlock
+      FontFamily="{StaticResource FolioUiFont}"
+      FontSize="13"
+      Foreground="{StaticResource TEXT_SECONDARY}"
+      TextWrapping="Wrap"
+      Text="Your photos and videos are processed locally.&#x0a;Nothing is uploaded. No account required." />
+
+    <Border
+      Padding="10"
+      Background="{StaticResource BG_CANVAS}"
+      BorderBrush="{StaticResource BORDER_STRUCTURAL}"
+      BorderThickness="1"
+      CornerRadius="4">
+      <TextBlock
+        FontFamily="{StaticResource FolioUiFont}"
+        FontSize="12"
+        Foreground="{StaticResource TEXT_SECONDARY}"
+        TextWrapping="Wrap"
+        Text="Photo classification powered by SigLIP&#x0a;(google/siglip-base-patch16-224, Apache 2.0 license)&#x0a;© Google Research" />
+    </Border>
+
+    <TextBlock
+      FontFamily="{StaticResource FolioMonoFont}"
+      FontSize="11"
+      Foreground="{StaticResource TEXT_MUTED}"
+      TextWrapping="Wrap"
+      Text="[LICENSE TEXT PLACEHOLDER — replace before distribution]" />
+
+    <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+      <Button x:ConnectionId='3'
+        Grid.Column="1"
+        AutomationProperties.Name="Close About Dialog"
+                              
+        Content="Close"
+        Style="{StaticResource PrimaryFolioButtonStyle}" />
+    </Grid>
+  </StackPanel>
+</ContentDialog>
+

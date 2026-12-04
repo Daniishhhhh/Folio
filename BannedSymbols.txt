@@ -1,0 +1,43 @@
+// FOLIO Banned APIs — Enforced by Microsoft.CodeAnalysis.BannedApiAnalyzers (Rules.md SEC-03, SEC-04, SEC-05, CODE-01, DATA-03)
+
+// 1. Outbound Networking & Browser Runtimes (Rules.md SEC-03 — Zero network surface)
+// EXCEPTION (Sprint 4 Conflict 1 Ruling): HttpClient permitted ONLY in Folio.Inference.ModelDownloadService
+// via #pragma warning disable RS0030 with mandatory ruling comment; enforced by Folio.SecurityTests callsite audit.
+T:System.Net.Http.HttpClient; Outbound HTTP is banned in FOLIO except Folio.Inference.ModelDownloadService (Rules.md SEC-03).
+T:System.Net.Http.HttpMessageInvoker; Outbound HTTP is banned in FOLIO (Rules.md SEC-03).
+T:System.Net.Http.HttpClientHandler; Outbound HTTP is banned in FOLIO (Rules.md SEC-03).
+T:System.Net.Http.SocketsHttpHandler; Outbound HTTP is banned in FOLIO (Rules.md SEC-03).
+T:System.Net.WebClient; Outbound networking is banned in FOLIO (Rules.md SEC-03).
+T:System.Net.HttpWebRequest; Outbound networking is banned in FOLIO (Rules.md SEC-03).
+T:System.Net.WebRequest; Outbound networking is banned in FOLIO (Rules.md SEC-03).
+T:System.Net.Dns; DNS resolution is banned in FOLIO (Rules.md SEC-03).
+T:System.Net.Sockets.Socket; Raw network sockets are banned in FOLIO (Rules.md SEC-03).
+T:System.Net.Sockets.TcpClient; TCP networking is banned in FOLIO (Rules.md SEC-03).
+T:System.Net.Sockets.TcpListener; TCP listeners are banned in FOLIO (Rules.md SEC-03).
+T:System.Net.Sockets.UdpClient; UDP networking is banned in FOLIO (Rules.md SEC-03).
+T:System.Net.Sockets.NetworkStream; Network streams are banned in FOLIO (Rules.md SEC-03).
+T:System.Net.NetworkInformation.Ping; Network probing is banned in FOLIO (Rules.md SEC-03).
+T:Microsoft.UI.Xaml.Controls.WebView2; WebView2 browser runtime is banned in FOLIO (Architecture.md §9).
+
+// 2. Unvalidated Path Composition & Unsafe File Deletion / Overwrite (Rules.md CODE-01, DATA-01, DATA-03)
+M:System.IO.Path.Combine(System.String,System.String); Never use Path.Combine on untrusted paths; validate via Win32PathGuard handles first (Rules.md CODE-01).
+M:System.IO.Path.Combine(System.String,System.String,System.String); Never use Path.Combine on untrusted paths; validate via Win32PathGuard handles first (Rules.md CODE-01).
+M:System.IO.Path.Combine(System.String,System.String,System.String,System.String); Never use Path.Combine on untrusted paths; validate via Win32PathGuard handles first (Rules.md CODE-01).
+M:System.IO.Path.Combine(System.String[]); Never use Path.Combine on untrusted paths; validate via Win32PathGuard handles first (Rules.md CODE-01).
+M:System.IO.Path.Combine(System.ReadOnlySpan{System.String}); Never use Path.Combine on untrusted paths; validate via Win32PathGuard handles first (Rules.md CODE-01).
+// EXCEPTION (Sprint 4 Conflict 1 Ruling): File.Delete permitted ONLY in three audited locations via #pragma warning disable RS0030:
+//   (1) Folio.Inference.ModelDownloadService — failed-download corrupt partial cleanup
+//   (2) Folio.Organisation.OrganisationBatchExecutor — post-copy SHA-256 mismatch corrupt destination cleanup & post-verify Move source removal
+//   (3) Folio.Organisation.UndoService — confirmed Copy-undo removal of FOLIO-created copies & verified Move-undo copy removal
+// Task 4.4 writability check must use FILE_FLAG_DELETE_ON_CLOSE via CsWin32 (no exception). Enforced by Folio.SecurityTests.
+M:System.IO.File.Delete(System.String); Direct File.Delete is banned except audited ModelDownloadService / OrganisationBatchExecutor / UndoService callsites (Rules.md DATA-01).
+M:System.IO.FileInfo.Delete; Direct FileInfo.Delete is banned; no automatic deletion of user files (Rules.md DATA-01).
+M:System.IO.File.Copy(System.String,System.String,System.Boolean); Overwrite-capable File.Copy is banned; use CreateNew non-overwrite handles (Rules.md DATA-03).
+M:System.IO.File.Move(System.String,System.String,System.Boolean); Overwrite-capable File.Move is banned; use non-overwriting Win32 MoveFileExW (Rules.md DATA-03).
+
+// 3. Unsandboxed Shell Execution / UAC Elevation (Rules.md SEC-04, SEC-05)
+M:System.Diagnostics.Process.Start(System.String); Shell process invocation by raw string is banned (Rules.md SEC-05).
+M:System.Diagnostics.Process.Start(System.String,System.String); Shell process invocation by raw string is banned (Rules.md SEC-05).
+M:System.Diagnostics.Process.Start(System.String,System.Collections.Generic.IEnumerable{System.String}); Shell process invocation is banned (Rules.md SEC-05).
+P:System.Diagnostics.ProcessStartInfo.Verb; Setting ProcessStartInfo.Verb (e.g. runas) is banned (Rules.md SEC-04).
+P:System.Diagnostics.ProcessStartInfo.UseShellExecute; Setting UseShellExecute is banned (Rules.md SEC-04, SEC-05).

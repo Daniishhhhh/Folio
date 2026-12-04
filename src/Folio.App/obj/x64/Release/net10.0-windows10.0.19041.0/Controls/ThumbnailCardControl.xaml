@@ -1,0 +1,128 @@
+﻿<UserControl x:ConnectionId='1'
+  x:Class="Folio.App.Controls.ThumbnailCardControl"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:media="using:Microsoft.UI.Xaml.Media"
+  Width="176"
+  Height="212"
+  IsTabStop="True"
+  UseSystemFocusVisuals="True"
+  FocusVisualPrimaryBrush="{StaticResource PRIMARY_ACTION}"
+  FocusVisualSecondaryBrush="{StaticResource WHITE_BRUSH}"
+  FocusVisualPrimaryThickness="2"
+  FocusVisualSecondaryThickness="2"
+                                                                                
+                         
+                                       >
+
+  <Grid Padding="2">
+    <Border x:ConnectionId='2'
+      x:Name="PolaroidFrame"
+      Padding="8,8,8,6"
+      Background="{StaticResource SURFACE}"
+      BorderBrush="{StaticResource BORDER_STRUCTURAL}"
+      BorderThickness="1"
+      CornerRadius="4"
+      RenderTransformOrigin="0.5,0.5">
+      <Border.RenderTransform>
+        <media:RotateTransform x:ConnectionId='4'                                                     />
+      </Border.RenderTransform>
+
+      <Grid RowDefinitions="158,*">
+        <!-- 160px Image Viewport with Rounded Clipping and Loading/Error States -->
+        <Border
+          Grid.Row="0"
+          HorizontalAlignment="Stretch"
+          VerticalAlignment="Stretch"
+          Background="#F0ECE4"
+          CornerRadius="2">
+          <Grid>
+            <!-- Loading State -->
+            <ProgressRing x:ConnectionId='8'
+              Width="24"
+              Height="24"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Foreground="{StaticResource PRIMARY_ACTION}"
+                                                                    
+                                                                       />
+
+            <!-- Unavailable / Failed State -->
+            <StackPanel x:ConnectionId='9'
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Spacing="4"
+                                                                     >
+              <TextBlock
+                HorizontalAlignment="Center"
+                FontFamily="{StaticResource FolioUiFont}"
+                FontSize="16"
+                FontWeight="SemiBold"
+                Foreground="{StaticResource TEXT_MUTED}"
+                Text="✕" />
+              <TextBlock
+                HorizontalAlignment="Center"
+                FontFamily="{StaticResource FolioUiFont}"
+                FontSize="11"
+                Foreground="{StaticResource TEXT_MUTED}"
+                Text="Preview unavailable" />
+            </StackPanel>
+
+            <!-- Decoded Sanitized JPEG Thumbnail -->
+            <Image x:ConnectionId='10'
+              HorizontalAlignment="Stretch"
+              VerticalAlignment="Stretch"
+              Stretch="UniformToFill"
+                                                                     
+                                                                     />
+          </Grid>
+        </Border>
+
+        <!-- Polaroid Bottom Chin: 12px Filename + 11px Size (>= 11px minimum) -->
+        <StackPanel
+          Grid.Row="1"
+          Margin="0,6,0,0"
+          VerticalAlignment="Center"
+          Spacing="1">
+          <TextBlock x:ConnectionId='5'
+            FontFamily="{StaticResource FolioUiFont}"
+            FontSize="12"
+            FontWeight="Medium"
+            Foreground="{StaticResource TEXT_PRIMARY}"
+            MaxLines="1"
+            TextTrimming="CharacterEllipsis"
+                                                            />
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+            <TextBlock x:ConnectionId='6'
+              Grid.Column="0"
+              FontFamily="{StaticResource FolioMonoFont}"
+              FontSize="11"
+              Foreground="{StaticResource TEXT_MUTED}"
+              MaxLines="1"
+                                                                       />
+            <TextBlock x:ConnectionId='7'
+              Grid.Column="1"
+              HorizontalAlignment="Right"
+              FontFamily="{StaticResource FolioUiFont}"
+              FontSize="11"
+              FontWeight="Medium"
+              Foreground="{StaticResource PRIMARY_ACTION}"
+              MaxLines="1"
+              TextTrimming="CharacterEllipsis"
+                                                                       
+                                                                             />
+          </Grid>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Crisp Primary Selection Ring when Selected -->
+    <Border x:ConnectionId='3'
+      CornerRadius="4"
+      BorderBrush="{StaticResource PRIMARY_ACTION}"
+      BorderThickness="2"
+      IsHitTestVisible="False"
+                                                              />
+  </Grid>
+</UserControl>
+

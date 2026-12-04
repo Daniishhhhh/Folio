@@ -1,0 +1,17 @@
+App.xbf
+Controls\AboutDialog.xbf
+Controls\CategoryCardControl.xbf
+Controls\CategoryCardsPanelControl.xbf
+Controls\DuplicateGroupsPanelControl.xbf
+Controls\FilesSummaryPanelControl.xbf
+Controls\FlightOverlayCanvas.xbf
+Controls\HistoryPanelControl.xbf
+Controls\ModelAcquisitionDialog.xbf
+Controls\PreFlightReviewDialog.xbf
+Controls\SplitContent.xbf
+Controls\StatusBarControl.xbf
+Controls\ThumbnailCardControl.xbf
+Controls\ThumbnailGridControl.xbf
+Controls\ToolbarControl.xbf
+MainWindow.xbf
+Styles\DesignTokens.xbf

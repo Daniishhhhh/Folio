@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+  x:Class="Folio.App.MainWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:controls="using:Folio.App.Controls"
+  Title="FOLIO">
+
+  <Grid
+    x:Name="RootLayoutGrid"
+    Background="{StaticResource BG_CANVAS}"
+    PreviewKeyDown="RootLayoutGrid_PreviewKeyDown">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="32" />
+      <RowDefinition Height="52" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="28" />
+    </Grid.RowDefinitions>
+
+    <!-- Minimal Custom Title Bar Drag Strip (ExtendsContentIntoTitleBar = true) -->
+    <Border
+      x:Name="AppTitleBar"
+      Grid.Row="0"
+      Padding="16,0"
+      Background="{StaticResource SURFACE}">
+      <TextBlock
+        VerticalAlignment="Center"
+        FontFamily="{StaticResource FolioUiFont}"
+        FontSize="12"
+        FontWeight="SemiBold"
+        Foreground="{StaticResource TEXT_SECONDARY}"
+        Text="FOLIO" />
+    </Border>
+
+    <!-- Row 0 (Main Toolbar): Height 52px -->
+    <controls:ToolbarControl
+      Grid.Row="1"
+      ViewModel="{x:Bind ViewModel}" />
+
+    <!-- Row 1 (Three-panel Split Content): 252px | 1fr | 332px -->
+    <controls:SplitContent
+      x:Name="MainSplitContent"
+      Grid.Row="2"
+      ViewModel="{x:Bind ViewModel}" />
+
+    <!-- Row 2 (Status Bar): Height 28px -->
+    <controls:StatusBarControl
+      Grid.Row="3"
+      ViewModel="{x:Bind ViewModel}" />
+
+    <!-- Transparent Bezier Curved-Path Flight Overlay Layer (Task 4.7, UI-03) -->
+    <controls:FlightOverlayCanvas
+      x:Name="FlightOverlay"
+      Grid.RowSpan="4"
+      Canvas.ZIndex="100" />
+  </Grid>
+</Window>

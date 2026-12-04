@@ -1,0 +1,15 @@
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\bin\Debug\net10.0-windows10.0.19041.0\Folio.Security.deps.json
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\bin\Debug\net10.0-windows10.0.19041.0\Folio.Security.dll
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\bin\Debug\net10.0-windows10.0.19041.0\Folio.Security.pdb
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\bin\Debug\net10.0-windows10.0.19041.0\Folio.Core.dll
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\bin\Debug\net10.0-windows10.0.19041.0\Folio.Core.pdb
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\obj\Debug\net10.0-windows10.0.19041.0\Folio.Security.csproj.AssemblyReference.cache
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\obj\Debug\net10.0-windows10.0.19041.0\Folio.Security.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\obj\Debug\net10.0-windows10.0.19041.0\Folio.Security.AssemblyInfoInputs.cache
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\obj\Debug\net10.0-windows10.0.19041.0\Folio.Security.AssemblyInfo.cs
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\obj\Debug\net10.0-windows10.0.19041.0\Folio.Security.csproj.CoreCompileInputs.cache
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\obj\Debug\net10.0-windows10.0.19041.0\Folio.Se.98FA8F29.Up2Date
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\obj\Debug\net10.0-windows10.0.19041.0\Folio.Security.dll
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\obj\Debug\net10.0-windows10.0.19041.0\refint\Folio.Security.dll
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\obj\Debug\net10.0-windows10.0.19041.0\Folio.Security.pdb
+C:\Users\danis\OneDrive\Desktop\sorting data\src\Folio.Security\obj\Debug\net10.0-windows10.0.19041.0\ref\Folio.Security.dll

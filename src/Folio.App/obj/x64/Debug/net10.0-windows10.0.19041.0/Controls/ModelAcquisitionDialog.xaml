@@ -1,0 +1,118 @@
+﻿<ContentDialog x:ConnectionId='1'
+  x:Class="Folio.App.Controls.ModelAcquisitionDialog"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="Enable Photo Classification?"
+  Background="{StaticResource SURFACE}"
+  CornerRadius="8">
+
+  <StackPanel Spacing="14" MaxWidth="520">
+    <TextBlock
+      FontFamily="{StaticResource FolioUiFont}"
+      FontSize="13"
+      Foreground="{StaticResource TEXT_PRIMARY}"
+      TextWrapping="Wrap"
+      Text="FOLIO can automatically sort your photos into categories using a local AI model. This model runs entirely on your device — your photos are never uploaded anywhere." />
+
+    <TextBlock
+      FontFamily="{StaticResource FolioUiFont}"
+      FontSize="13"
+      Foreground="{StaticResource TEXT_PRIMARY}"
+      TextWrapping="Wrap"
+      Text="The model (~350 MB) will be downloaded from Hugging Face and stored in:&#x0a;%LOCALAPPDATA%\FOLIO\models\" />
+
+    <TextBlock
+      FontFamily="{StaticResource FolioUiFont}"
+      FontSize="13"
+      Foreground="{StaticResource TEXT_PRIMARY}"
+      TextWrapping="Wrap"
+      Text="Once downloaded, FOLIO works fully offline. The download happens once and is verified before use." />
+
+    <TextBlock
+      FontFamily="{StaticResource FolioUiFont}"
+      FontSize="13"
+      Foreground="{StaticResource TEXT_SECONDARY}"
+      TextWrapping="Wrap"
+      Text="If you decline, FOLIO will still scan and find duplicates — photos will appear in Review Required instead of categories." />
+
+    <TextBlock
+      FontFamily="{StaticResource FolioMonoFont}"
+      FontSize="11"
+      Foreground="{StaticResource TEXT_MUTED}"
+      IsTextSelectionEnabled="False"
+      Text="Source: huggingface.co/google/siglip-base-patch16-224" />
+
+    <!-- Progress Section -->
+    <StackPanel x:ConnectionId='2' Spacing="6"                                                                 >
+      <ProgressBar x:ConnectionId='8'
+        Height="6"
+        Foreground="{StaticResource PRIMARY_ACTION}"
+        Maximum="100"
+        Minimum="0"
+                                                                        />
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock x:ConnectionId='9'
+          Grid.Column="0"
+          FontFamily="{StaticResource FolioMonoFont}"
+          FontSize="11"
+          Foreground="{StaticResource TEXT_MUTED}"
+                                                                   />
+        <TextBlock x:ConnectionId='10'
+          Grid.Column="1"
+          FontFamily="{StaticResource FolioUiFont}"
+          FontSize="11"
+          FontWeight="SemiBold"
+          Foreground="{StaticResource PRIMARY_ACTION}"
+          Text="Verifying integrity…"
+                                                                   />
+      </Grid>
+    </StackPanel>
+
+    <!-- Error Section -->
+    <TextBlock x:ConnectionId='3'
+      FontFamily="{StaticResource FolioUiFont}"
+      FontSize="13"
+      Foreground="{StaticResource DESTRUCTIVE_ACTION}"
+      TextWrapping="Wrap"
+                                                         
+                                                                    />
+
+    <!-- Informed Consent Actions -->
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8" Margin="0,6,0,0">
+      <Button x:ConnectionId='4'
+        Grid.Column="0"
+        AutomationProperties.Name="Never Ask Again"
+                                                              
+        Content="Never Ask Again"
+                                                             
+        Style="{StaticResource GhostFolioButtonStyle}" />
+
+      <Button x:ConnectionId='5'
+        Grid.Column="2"
+        AutomationProperties.Name="Not Now"
+                                                              
+        Content="Not Now"
+                                                             
+        Style="{StaticResource OutlinedPrimaryFolioButtonStyle}" />
+
+      <Button x:ConnectionId='6'
+        Grid.Column="3"
+        AutomationProperties.Name="Download and Enable"
+                                                             
+        Content="Download &amp; Enable"
+                                                             
+        Style="{StaticResource PrimaryFolioButtonStyle}"
+                                                                        />
+
+      <Button x:ConnectionId='7'
+        Grid.Column="3"
+        AutomationProperties.Name="Retry Download"
+                                                             
+        Content="Retry"
+                                                             
+        Style="{StaticResource PrimaryFolioButtonStyle}"
+                                                                     />
+    </Grid>
+  </StackPanel>
+</ContentDialog>
+
